@@ -49,6 +49,7 @@ class NiceGarageCover(CoverEntity):
     _attr_supported_features = (
         CoverEntityFeature.OPEN | CoverEntityFeature.CLOSE | CoverEntityFeature.STOP
     )
+    _attr_assumed_state = True
     _attr_should_poll = False
 
     def __init__(self, hub: NiceHub, door: dict) -> None:
