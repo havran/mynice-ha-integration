@@ -234,7 +234,9 @@ class NiceGarageOptionsFlow(OptionsFlow):
                 return self.async_create_entry(data=dict(current))
         schema = vol.Schema(
             {
-                vol.Optional(CONF_HOST, default=current[CONF_HOST]): str,
+                # Suggested value, not default: the frontend omits an emptied field,
+                # and a default would silently put the old IP back.
+                vol.Optional(CONF_HOST, description={"suggested_value": current[CONF_HOST]}): str,
                 vol.Required(CONF_YIELD_INITIAL, default=current[CONF_YIELD_INITIAL]): _SECONDS,
                 vol.Required(CONF_YIELD_MAX, default=current[CONF_YIELD_MAX]): _SECONDS,
                 vol.Required(CONF_YIELD_RESET, default=current[CONF_YIELD_RESET]): _SECONDS,
