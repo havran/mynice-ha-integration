@@ -48,5 +48,17 @@
       "cannot_connect_local": "Could not reach port 443 at this IP address.",
       "yield_range": "The longest wait must not be shorter than the first wait."
     }
+  },
+  "entity": {
+    "sensor": {
+      "connection": {
+        "name": "Connection",
+        "state": {
+          "local": "Local",
+          "cloud": "Cloud",
+          "disconnected": "Disconnected"
+        }
+      }
+    }
   }
 }

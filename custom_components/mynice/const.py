@@ -18,7 +18,7 @@ CONF_YIELD_RESET = "yield_reset"
 DEFAULT_YIELD_INITIAL = 60
 DEFAULT_YIELD_MAX = 300
 DEFAULT_YIELD_RESET = 600  # a session that lasted this long clears the takeover count
-PLATFORMS = [Platform.COVER]
+PLATFORMS = [Platform.COVER, Platform.SENSOR]
 
 # --- Cloud REST (OAuth2) ---------------------------------------------------- #
 BASE_URL = "https://integration.niceappdomain.com/myNiceCloud/"

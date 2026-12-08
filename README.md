@@ -48,6 +48,12 @@ fallback. State and movement arrive as push events, normally within a second.
   module is probed again every 5 minutes.
 - Local control is used only when the account has a single controllable module.
 
+### Which path is in use?
+
+Each gate has a diagnostic sensor **Connection** on its device page: `local`, `cloud`
+or `disconnected` (history shows when it changed). With debug logging for
+`custom_components.mynice`, every command is logged with the path it was sent on.
+
 ### Session conflicts with the MyNice app
 
 The module accepts **one NHK session per identity**, and the MyNice app and Home

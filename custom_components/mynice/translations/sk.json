@@ -48,5 +48,17 @@
       "cannot_connect_local": "Na tejto IP adrese sa nepodarilo dosiahnuť port 443.",
       "yield_range": "Najdlhšie čakanie nesmie byť kratšie ako prvé čakanie."
     }
+  },
+  "entity": {
+    "sensor": {
+      "connection": {
+        "name": "Pripojenie",
+        "state": {
+          "local": "Lokálne",
+          "cloud": "Cloud",
+          "disconnected": "Odpojené"
+        }
+      }
+    }
   }
 }

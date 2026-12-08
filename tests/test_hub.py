@@ -10,7 +10,7 @@ from pathlib import Path
 from unittest.mock import AsyncMock, MagicMock, patch
 
 sys.path.insert(0, str(Path(__file__).parent))
-from _loader import api, coordinator, dispatch  # noqa: E402
+from _loader import api, coordinator, dispatch, sensor  # noqa: E402
 from fake_module import FakeModule  # noqa: E402
 
 LOGGER = "mynice_under_test.coordinator"
@@ -251,6 +251,7 @@ class HubWithFakeModuleTests(unittest.IsolatedAsyncioTestCase):
         self.assertTrue(hub.available_for(12345))
         self.assertEqual(hub.mode, "local")
         self.assertEqual(self.cloud_mod.connects, 0)  # cloud untouched
+        self.assertEqual(sensor.NiceConnectionSensor(hub, make_door(self.local)).native_value, "local")
 
         for status in ("opening", "open", "closing", "closed"):
             await self.local.push(status)

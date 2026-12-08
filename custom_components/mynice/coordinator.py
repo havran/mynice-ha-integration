@@ -162,6 +162,7 @@ class NiceHub:
         mac = door.get("mac")
         if not self._client.connected or not self._client.has_session(mac):
             raise NiceApiError(f"device {mac} is not connected")
+        _LOGGER.debug("Nice: sending %s to %s via the %s path", action, mac, self.mode)
         await self._client.send_change(mac, action)
 
     # --- internals --------------------------------------------------------- #
@@ -343,6 +344,8 @@ class NiceHub:
             if self._last_mode != mode:
                 _LOGGER.info("Nice: connected via %s path (%s)", mode, host)
             self.mode = self._last_mode = mode
+            for mac in list(self._client.sessions):
+                self._set_available(mac, True)  # entities can now read the path
             await self._session_loop(mode)
             return
         # Every target failed: surface a session error in preference, since it

@@ -19,6 +19,7 @@ _STUBS = (
     "homeassistant",
     "homeassistant.components",
     "homeassistant.components.cover",
+    "homeassistant.components.sensor",
     "homeassistant.config_entries",
     "homeassistant.const",
     "homeassistant.core",
@@ -44,6 +45,13 @@ def _install_stubs() -> None:
     )
     mods["homeassistant.components.cover"].CoverEntityFeature = type(
         "CoverEntityFeature", (), {"OPEN": 1, "CLOSE": 2, "STOP": 4}
+    )
+    mods["homeassistant.components.sensor"].SensorEntity = type("SensorEntity", (), {})
+    mods["homeassistant.components.sensor"].SensorDeviceClass = type(
+        "SensorDeviceClass", (), {"ENUM": "enum"}
+    )
+    mods["homeassistant.const"].EntityCategory = type(
+        "EntityCategory", (), {"DIAGNOSTIC": "diagnostic"}
     )
     mods["homeassistant.config_entries"].ConfigEntry = MagicMock()
     mods["homeassistant.const"].Platform = MagicMock()
@@ -78,3 +86,4 @@ const = _load("const")
 api = _load("api")
 coordinator = _load("coordinator")
 cover = _load("cover")
+sensor = _load("sensor")
